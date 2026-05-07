@@ -504,7 +504,7 @@ function Index() {
                   rel="noopener"
                   className="mt-3 inline-flex items-center justify-center gap-3 w-full bg-grad-fs text-white px-7 py-4 rounded-xl text-base font-bold transition-transform hover:scale-[1.02]"
                 >
-                  <MessageCircle size={18} /> Écrire sur WhatsApp
+                  <WhatsAppIcon size={20} /> Écrire sur WhatsApp
                 </a>
               </div>
             </Reveal>
