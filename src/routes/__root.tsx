@@ -72,14 +72,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GDK PROD — Designer graphique & Développeur web · Ouagadougou" },
+      { title: "GDK PROD — Designer graphique & Développeur web" },
       {
         name: "description",
         content:
           "GDK PROD — KOUMATCHRON Gédéon Kossi. Studio de design graphique et développement web à Ouagadougou. Logos, affiches, identités de marque, sites web sur mesure.",
       },
       { name: "author", content: "KOUMATCHRON Gédéon Kossi" },
-      { property: "og:title", content: "GDK PROD — Studio créatif" },
+      { property: "og:title", content: "GDK PROD — Designer graphique & Développeur web" },
       {
         property: "og:description",
         content:
@@ -87,6 +87,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "GDK PROD — Designer graphique & Développeur web" },
+      { name: "description", content: "Portfolio Showcase Pro enhances your online presence with a professional, modern portfolio website." },
+      { property: "og:description", content: "Portfolio Showcase Pro enhances your online presence with a professional, modern portfolio website." },
+      { name: "twitter:description", content: "Portfolio Showcase Pro enhances your online presence with a professional, modern portfolio website." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/58004ae8-70b0-4cb9-bf9a-5c221aa09adf/id-preview-27e556c2--1563b064-47ec-4a7e-bfd3-1af3d97fdd94.lovable.app-1778141650457.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/58004ae8-70b0-4cb9-bf9a-5c221aa09adf/id-preview-27e556c2--1563b064-47ec-4a7e-bfd3-1af3d97fdd94.lovable.app-1778141650457.png" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
