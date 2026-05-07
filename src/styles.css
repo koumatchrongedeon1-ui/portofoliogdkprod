@@ -132,80 +132,80 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
-/* GDK PROD — brand tokens */
+/* GDK PROD — brand tokens (Flyer Studio inspired) */
 :root {
-  --noir: oklch(0.13 0 0);
-  --noir-2: oklch(0.17 0 0);
-  --noir-3: oklch(0.22 0 0);
-  --or: oklch(0.78 0.13 85);
-  --or-2: oklch(0.86 0.15 88);
-  --blanc: oklch(0.97 0.01 80);
-  --gris: oklch(0.62 0.01 80);
-  --grad-or: linear-gradient(135deg, oklch(0.78 0.13 85), oklch(0.92 0.16 95), oklch(0.72 0.18 60));
-  --grad-cyan: linear-gradient(135deg, oklch(0.78 0.18 220), oklch(0.72 0.2 280), oklch(0.78 0.13 85));
-  --shadow-or: 0 20px 60px -20px oklch(0.78 0.13 85 / 0.4);
+  --noir: oklch(0.08 0.005 250);
+  --noir-2: oklch(0.12 0.008 250);
+  --noir-3: oklch(0.18 0.01 250);
+  --blanc: oklch(0.99 0 0);
+  --gris: oklch(0.68 0.01 250);
+  --cyan: oklch(0.82 0.17 215);
+  --violet: oklch(0.65 0.22 295);
+  --magenta: oklch(0.7 0.22 340);
+  --grad-fs: linear-gradient(
+    90deg,
+    oklch(0.82 0.17 215) 0%,
+    oklch(0.72 0.2 250) 35%,
+    oklch(0.65 0.22 295) 70%,
+    oklch(0.7 0.22 340) 100%
+  );
+  --grad-bg: radial-gradient(
+    ellipse at 50% 0%,
+    oklch(0.18 0.05 260) 0%,
+    oklch(0.08 0.005 250) 60%
+  );
 }
 
 @theme inline {
   --color-noir: var(--noir);
   --color-noir-2: var(--noir-2);
   --color-noir-3: var(--noir-3);
-  --color-or: var(--or);
-  --color-or-2: var(--or-2);
   --color-blanc: var(--blanc);
   --color-gris: var(--gris);
-  --font-display: "Playfair Display", "Cormorant Garamond", serif;
-  --font-sans: "Jost", "Inter", system-ui, sans-serif;
+  --color-cyan-fs: var(--cyan);
+  --color-violet-fs: var(--violet);
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+  --font-sans: "Manrope", "Inter", system-ui, sans-serif;
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
+  * { border-color: var(--color-border); }
   body {
     background-color: var(--noir);
     color: var(--blanc);
     font-family: var(--font-sans);
-    font-weight: 300;
+    font-weight: 500;
     -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
   }
-
-  ::selection {
-    background: var(--or);
-    color: var(--noir);
-  }
+  ::selection { background: var(--cyan); color: var(--noir); }
 }
 
 @layer utilities {
-  .text-grad-or {
-    background: var(--grad-or);
+  .text-grad-fs {
+    background: var(--grad-fs);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .text-grad-cyan {
-    background: var(--grad-cyan);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  .bg-grad-fs { background: var(--grad-fs); }
+  .bg-grad-page { background: var(--grad-bg); }
   .font-display { font-family: var(--font-display); }
-  .shadow-or { box-shadow: var(--shadow-or); }
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
   .reveal.is-visible { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.75 0.2 145 / 0.7); }
+  50% { box-shadow: 0 0 0 8px oklch(0.75 0.2 145 / 0); }
 }
-.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-pulse-dot { animation: pulse-dot 2s infinite; }
 
-@keyframes pulse-or {
-  0% { box-shadow: 0 0 0 0 oklch(0.78 0.13 85 / 0.55); }
-  70% { box-shadow: 0 0 0 22px oklch(0.78 0.13 85 / 0); }
-  100% { box-shadow: 0 0 0 0 oklch(0.78 0.13 85 / 0); }
+@keyframes pulse-wa {
+  0% { box-shadow: 0 0 0 0 oklch(0.75 0.2 145 / 0.55); }
+  70% { box-shadow: 0 0 0 22px oklch(0.75 0.2 145 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.75 0.2 145 / 0); }
 }
-.animate-pulse-or { animation: pulse-or 2s infinite; }
+.animate-pulse-wa { animation: pulse-wa 2s infinite; }
+
 

@@ -13,17 +13,13 @@ import {
   Clock,
   Star,
   ArrowRight,
-  ArrowDown,
-  Sparkles,
   Quote,
   MessageCircle,
 } from "lucide-react";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { Lightbox } from "@/components/portfolio/Lightbox";
 
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+export const Route = createFileRoute("/")({ component: Index });
 
 const portfolioImages = Array.from({ length: 17 }, (_, i) => {
   const n = String(i + 2).padStart(2, "0");
@@ -31,102 +27,25 @@ const portfolioImages = Array.from({ length: 17 }, (_, i) => {
 });
 
 const services = [
-  {
-    icon: Palette,
-    name: "Création de logo",
-    desc: "Identité visuelle unique et mémorable, conçue pour représenter votre marque avec impact.",
-  },
-  {
-    icon: Megaphone,
-    name: "Affiche publicitaire",
-    desc: "Affiches événementielles ou commerciales avec un message visuel fort et percutant.",
-  },
-  {
-    icon: CreditCard,
-    name: "Carte de visite",
-    desc: "Design professionnel qui reflète votre identité et donne envie de vous contacter.",
-  },
-  {
-    icon: ImageIcon,
-    name: "Bannière réseaux sociaux",
-    desc: "Visuels optimisés pour Facebook, Instagram, LinkedIn — adaptés à chaque format.",
-  },
-  {
-    icon: Code2,
-    name: "Développement web",
-    desc: "Sites vitrines et portfolios modernes, rapides et responsive.",
-  },
-  {
-    icon: Smartphone,
-    name: "Application mobile",
-    desc: "Design UI/UX et développement d'applications intuitives et performantes.",
-  },
+  { icon: Palette, name: "Création de logo", desc: "Identité visuelle unique et mémorable, conçue pour représenter votre marque avec impact." },
+  { icon: Megaphone, name: "Affiche publicitaire", desc: "Affiches événementielles ou commerciales avec un message visuel fort et percutant." },
+  { icon: CreditCard, name: "Carte de visite", desc: "Design professionnel qui reflète votre identité et donne envie de vous contacter." },
+  { icon: ImageIcon, name: "Bannière réseaux sociaux", desc: "Visuels optimisés pour Facebook, Instagram, LinkedIn — adaptés à chaque format." },
+  { icon: Code2, name: "Développement web", desc: "Sites vitrines et portfolios modernes, rapides et responsive." },
+  { icon: Smartphone, name: "Application mobile", desc: "Design UI/UX et développement d'applications intuitives et performantes." },
 ];
 
 const tarifs = [
-  {
-    serv: "Design",
-    name: "Logo",
-    feats: [
-      "Conception créative unique",
-      "Fichiers HD (PNG, PDF, SVG)",
-      "2 révisions incluses",
-      "Délai : 2 à 5 jours",
-    ],
-  },
-  {
-    serv: "Pack",
-    name: "Identité complète",
-    featured: true,
-    feats: [
-      "Logo + Carte de visite",
-      "Bannière réseaux sociaux",
-      "Charte graphique",
-      "Fichiers sources inclus",
-      "3 révisions incluses",
-    ],
-  },
-  {
-    serv: "Design",
-    name: "Affiche / Flyer",
-    feats: [
-      "Format personnalisé",
-      "Prêt à l'impression",
-      "Livraison sous 24h–48h",
-      "1 révision incluse",
-    ],
-  },
-  {
-    serv: "Digital",
-    name: "Site web",
-    feats: [
-      "Site vitrine ou portfolio",
-      "Design responsive mobile",
-      "Optimisé et rapide",
-      "Délai : 1 à 2 semaines",
-    ],
-  },
+  { serv: "Design", name: "Logo", feats: ["Conception créative unique", "Fichiers HD (PNG, PDF, SVG)", "2 révisions incluses", "Délai : 2 à 5 jours"] },
+  { serv: "Pack", name: "Identité complète", featured: true, feats: ["Logo + Carte de visite", "Bannière réseaux sociaux", "Charte graphique", "Fichiers sources inclus", "3 révisions incluses"] },
+  { serv: "Design", name: "Affiche / Flyer", feats: ["Format personnalisé", "Prêt à l'impression", "Livraison sous 24h–48h", "1 révision incluse"] },
+  { serv: "Digital", name: "Site web", feats: ["Site vitrine ou portfolio", "Design responsive mobile", "Optimisé et rapide", "Délai : 1 à 2 semaines"] },
 ];
 
 const temoignages = [
-  {
-    initials: "AK",
-    name: "A. Kaboré",
-    role: "Entrepreneur, Ouagadougou",
-    text: "GDK PROD a réalisé notre logo en un temps record. Résultat professionnel, moderne et parfaitement adapté à notre image de marque. Je recommande vivement !",
-  },
-  {
-    initials: "MB",
-    name: "M. Bambara",
-    role: "Organisateur d'événements",
-    text: "Nos affiches ont eu un grand impact lors de l'événement. Gédéon sait capter l'essence d'un projet et le traduire en visuel percutant. Travail très soigné !",
-  },
-  {
-    initials: "SK",
-    name: "S. Konaté",
-    role: "Gérant de startup, BF",
-    text: "Notre site web est exactement ce que nous voulions : élégant, rapide et fonctionnel. GDK PROD maîtrise autant le design que le code. Très satisfait !",
-  },
+  { initials: "AK", name: "A. Kaboré", role: "Entrepreneur, Ouagadougou", text: "GDK PROD a réalisé notre logo en un temps record. Résultat professionnel, moderne et parfaitement adapté à notre image de marque. Je recommande vivement !" },
+  { initials: "MB", name: "M. Bambara", role: "Organisateur d'événements", text: "Nos affiches ont eu un grand impact lors de l'événement. Gédéon sait capter l'essence d'un projet et le traduire en visuel percutant. Travail très soigné !" },
+  { initials: "SK", name: "S. Konaté", role: "Gérant de startup, BF", text: "Notre site web est exactement ce que nous voulions : élégant, rapide et fonctionnel. GDK PROD maîtrise autant le design que le code. Très satisfait !" },
 ];
 
 const navLinks = [
@@ -159,31 +78,23 @@ function Index() {
     <div className="min-h-screen bg-[var(--noir)] text-[var(--blanc)] overflow-x-hidden">
       {/* NAV */}
       <nav
-        className={`fixed top-0 inset-x-0 z-[200] transition-all duration-500 ${
-          scrolled
-            ? "bg-[var(--noir)]/90 backdrop-blur-xl border-b border-[var(--or)]/15 py-3"
-            : "bg-transparent py-5"
+        className={`fixed top-0 inset-x-0 z-[200] transition-all duration-300 ${
+          scrolled ? "bg-[var(--noir)]/85 backdrop-blur-xl py-3" : "bg-transparent py-5"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between">
-          <button
-            onClick={() => scrollTo("accueil")}
-            className="flex items-center gap-3 group"
-          >
-            <div className="w-10 h-10 rounded-xl grid place-items-center font-display font-black text-[var(--noir)] text-sm tracking-tight bg-[var(--or)] shadow-or">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 flex items-center justify-between">
+          <button onClick={() => scrollTo("accueil")} className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-full grid place-items-center font-display font-extrabold text-white text-sm tracking-tight bg-grad-fs">
               GDK
             </div>
-            <span className="hidden sm:block font-display font-bold text-sm tracking-[0.2em] text-[var(--blanc)]">
-              GDK<span className="text-[var(--or)]">.PROD</span>
-            </span>
           </button>
 
-          <ul className="hidden lg:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-9">
             {navLinks.map((l) => (
               <li key={l.id}>
                 <button
                   onClick={() => scrollTo(l.id)}
-                  className="text-[11px] tracking-[0.25em] uppercase text-[var(--gris)] hover:text-[var(--or)] transition-colors font-medium"
+                  className="text-[15px] font-semibold text-white/85 hover:text-white transition-colors"
                 >
                   {l.label}
                 </button>
@@ -195,39 +106,32 @@ function Index() {
             href="https://wa.me/22607088979"
             target="_blank"
             rel="noopener"
-            className="hidden sm:inline-flex items-center gap-2 border border-[var(--or)] text-[var(--or)] hover:bg-[var(--or)] hover:text-[var(--noir)] px-5 py-2.5 text-[10px] tracking-[0.2em] uppercase font-semibold transition-all"
+            className="hidden sm:inline-flex items-center gap-2 bg-white text-[var(--noir)] hover:bg-white/90 px-5 py-2.5 rounded-md text-sm font-bold transition-all"
           >
-            Devis gratuit <ArrowRight size={13} />
+            Me contacter
           </a>
 
           <button
-            className="lg:hidden text-[var(--blanc)] p-2"
+            className="lg:hidden text-white p-2"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
           >
             <div className="w-6 flex flex-col gap-1.5">
-              <span
-                className={`h-0.5 bg-current transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
-              />
+              <span className={`h-0.5 bg-current transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
               <span className={`h-0.5 bg-current transition-all ${menuOpen ? "opacity-0" : ""}`} />
-              <span
-                className={`h-0.5 bg-current transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`}
-              />
+              <span className={`h-0.5 bg-current transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
             </div>
           </button>
         </div>
 
         {menuOpen && (
-          <div className="lg:hidden bg-[var(--noir-2)] border-t border-[var(--or)]/15">
+          <div className="lg:hidden bg-[var(--noir-2)] border-t border-white/10">
             <ul className="px-6 py-4 flex flex-col gap-1">
               {navLinks.map((l) => (
                 <li key={l.id}>
                   <button
-                    onClick={() => {
-                      setMenuOpen(false);
-                      scrollTo(l.id);
-                    }}
-                    className="w-full text-left py-3 text-xs tracking-[0.25em] uppercase text-[var(--gris)] hover:text-[var(--or)]"
+                    onClick={() => { setMenuOpen(false); scrollTo(l.id); }}
+                    className="w-full text-left py-3 text-base font-semibold text-white/85"
                   >
                     {l.label}
                   </button>
@@ -241,165 +145,136 @@ function Index() {
       {/* HERO */}
       <section
         id="accueil"
-        className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-32 pb-24 overflow-hidden"
+        className="relative min-h-screen flex flex-col items-center justify-center text-center px-5 pt-32 pb-20 bg-grad-page"
       >
-        {/* gradient bg */}
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,oklch(0.78_0.13_85/0.18),transparent_55%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_80%,oklch(0.72_0.2_280/0.18),transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,oklch(0.78_0.18_220/0.12),transparent_45%)]" />
-        </div>
-
-        {/* grid */}
-        <div className="absolute inset-0 -z-10 opacity-[0.04] [background-image:linear-gradient(var(--blanc)_1px,transparent_1px),linear-gradient(90deg,var(--blanc)_1px,transparent_1px)] [background-size:80px_80px]" />
-
         <Reveal>
-          <div className="inline-flex items-center gap-2 border border-[var(--or)]/40 bg-[var(--or)]/5 px-4 py-2 rounded-full text-[10px] tracking-[0.3em] uppercase text-[var(--or)] mb-8">
-            <Sparkles size={12} /> Studio créatif · Ouagadougou
-          </div>
-        </Reveal>
-
-        <Reveal delay={120}>
-          <h1 className="font-display font-black leading-[0.85] tracking-tight text-[clamp(3.2rem,11vw,9.5rem)]">
-            <span className="block text-[var(--blanc)]">Le design</span>
-            <span className="block text-grad-or italic">qui marque.</span>
+          <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.6rem,9vw,8rem)] max-w-[1400px]">
+            <span className="block text-white">Le design professionnel,</span>
+            <span className="block text-grad-fs">enfin maîtrisé.</span>
           </h1>
         </Reveal>
 
-        <Reveal delay={260}>
-          <p className="mt-8 max-w-2xl text-base sm:text-lg text-[var(--gris)] leading-relaxed font-light">
-            <strong className="text-[var(--blanc)] font-medium">GDK PROD</strong> — Studio de
-            design graphique et développement web. Logos, identités, affiches, sites web : des
-            créations professionnelles qui font la différence.
+        <Reveal delay={200}>
+          <p className="mt-10 max-w-2xl text-lg sm:text-xl text-white/65 leading-relaxed font-medium">
+            <span className="text-white font-semibold">GDK PROD</span> — Studio de design graphique
+            et développement web à Ouagadougou. Logos, identités, affiches, sites web sur mesure.
           </p>
         </Reveal>
 
-        <Reveal delay={380}>
-          <div className="mt-10 flex flex-wrap gap-4 justify-center">
-            <button
-              onClick={() => scrollTo("portfolio")}
-              className="group inline-flex items-center gap-3 bg-[var(--or)] hover:bg-[var(--or-2)] text-[var(--noir)] px-8 py-4 text-[11px] tracking-[0.3em] uppercase font-bold transition-all shadow-or"
-            >
-              Voir mes œuvres
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </button>
+        <Reveal delay={350}>
+          <div className="mt-12 inline-flex items-center gap-3 bg-[var(--noir-2)] border border-white/10 rounded-full pl-2 pr-6 py-2">
+            <span className="relative flex w-3 h-3">
+              <span className="absolute inset-0 rounded-full bg-[oklch(0.75_0.2_145)] animate-pulse-dot" />
+              <span className="relative inline-flex rounded-full w-3 h-3 bg-[oklch(0.75_0.2_145)]" />
+            </span>
+            <p className="text-sm text-white/85">
+              <span className="text-white/60">Déjà</span>{" "}
+              <span className="text-grad-fs font-bold">50+</span>{" "}
+              <span className="text-white/60">clients accompagnés par</span>{" "}
+              <span className="font-bold text-white">GDK PROD</span> !
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={500}>
+          <div className="mt-14 w-full bg-white/95 py-6 px-6">
             <button
               onClick={() => scrollTo("contact")}
-              className="inline-flex items-center gap-3 border border-white/20 hover:border-[var(--or)] hover:text-[var(--or)] text-[var(--blanc)] px-8 py-4 text-[11px] tracking-[0.3em] uppercase font-medium transition-all"
+              className="bg-[var(--noir)] hover:bg-black text-white px-12 py-4 rounded-md text-base font-bold transition-all"
             >
-              Travailler ensemble
+              Obtenir un devis gratuit
             </button>
           </div>
         </Reveal>
-
-        {/* hero stats strip */}
-        <Reveal delay={520}>
-          <div className="mt-20 grid grid-cols-3 gap-10 sm:gap-16 text-left">
-            {[
-              { n: "3+", l: "Ans d'expérience" },
-              { n: "50+", l: "Projets livrés" },
-              { n: "100%", l: "Clients satisfaits" },
-            ].map((s) => (
-              <div key={s.l}>
-                <div className="font-display font-black text-3xl sm:text-4xl text-grad-or leading-none">
-                  {s.n}
-                </div>
-                <div className="mt-2 text-[10px] tracking-[0.2em] uppercase text-[var(--gris)]">
-                  {s.l}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        <button
-          onClick={() => scrollTo("apropos")}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--gris)] hover:text-[var(--or)] transition-colors"
-        >
-          <span className="text-[9px] tracking-[0.4em] uppercase">Défiler</span>
-          <ArrowDown size={14} className="animate-bounce" />
-        </button>
       </section>
 
       {/* À PROPOS */}
-      <section id="apropos" className="py-28 px-6 bg-[var(--noir-2)] relative overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-[var(--or)]/10 blur-3xl" />
-        <div className="max-w-6xl mx-auto grid md:grid-cols-[minmax(0,420px)_1fr] gap-16 lg:gap-24 items-center relative">
+      <section id="apropos" className="py-28 px-6 bg-[var(--noir)] relative overflow-hidden">
+        <div className="max-w-6xl mx-auto">
           <Reveal>
-            <div className="relative">
-              <div className="absolute inset-0 translate-x-6 translate-y-6 border-2 border-[var(--or)]/50" />
-              <div className="absolute -inset-8 bg-[radial-gradient(circle_at_50%_60%,oklch(0.78_0.13_85/0.4),transparent_70%)] blur-2xl" />
-              <div className="relative bg-gradient-to-b from-[var(--noir-3)] to-[var(--noir)] overflow-hidden">
-                <img
-                  src="/moi.png"
-                  alt="KOUMATCHRON Gédéon Kossi"
-                  className="w-full h-auto block animate-float-slow"
-                />
-              </div>
-            </div>
+            <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-center text-[clamp(2.4rem,6vw,5rem)]">
+              <span className="text-white">À propos </span>
+              <span className="text-grad-fs">de moi.</span>
+            </h2>
           </Reveal>
 
-          <Reveal delay={120}>
-            <p className="text-[10px] tracking-[0.4em] uppercase text-[var(--or)] font-medium mb-4">
-              À propos
-            </p>
-            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[0.95]">
-              Derrière
-              <br />
-              <span className="text-grad-or italic">le graphisme.</span>
-            </h2>
-            <div className="w-14 h-0.5 bg-[var(--or)] my-6" />
-            <div className="space-y-4 text-[var(--gris)] leading-relaxed text-[15px]">
-              <p>
-                Je suis <strong className="text-[var(--blanc)] font-medium">KOUMATCHRON Gédéon Kossi</strong>,
-                designer graphique basé à Ouagadougou, Burkina Faso. Depuis 2022, je mets ma
-                créativité au service des entreprises, des associations, des artistes et des
-                particuliers qui souhaitent se démarquer visuellement.
-              </p>
-              <p>
-                Étudiant en{" "}
-                <strong className="text-[var(--blanc)] font-medium">
-                  Licence Informatique — option Systèmes d'Information et Réseaux
-                </strong>
-                , je combine la rigueur technique à la sensibilité artistique pour livrer des
-                créations à la fois belles et stratégiques.
-              </p>
-              <p>
-                Polyvalent et attentif aux besoins de chaque client, j'adapte mon style à votre
-                univers : identités de marque, affiches, supports digitaux et bien plus encore.
-              </p>
-            </div>
-          </Reveal>
+          <div className="mt-20 grid md:grid-cols-[minmax(0,380px)_1fr] gap-16 items-center">
+            <Reveal>
+              <div className="relative">
+                <div className="absolute -inset-4 bg-grad-fs blur-2xl opacity-30 rounded-3xl" />
+                <div className="relative rounded-2xl overflow-hidden border border-white/10">
+                  <img
+                    src="/moi.png"
+                    alt="KOUMATCHRON Gédéon Kossi"
+                    className="w-full h-auto block"
+                  />
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={150}>
+              <div className="space-y-5 text-white/75 leading-relaxed text-[16px]">
+                <p>
+                  Je suis <strong className="text-white">KOUMATCHRON Gédéon Kossi</strong>, designer
+                  graphique basé à Ouagadougou, Burkina Faso. Depuis 2022, je mets ma créativité au
+                  service des entreprises, des associations, des artistes et des particuliers qui
+                  souhaitent se démarquer visuellement.
+                </p>
+                <p>
+                  Étudiant en{" "}
+                  <strong className="text-white">
+                    Licence Informatique — option Systèmes d'Information et Réseaux
+                  </strong>
+                  , je combine la rigueur technique à la sensibilité artistique pour livrer des
+                  créations à la fois belles et stratégiques.
+                </p>
+                <p>
+                  Polyvalent et attentif aux besoins de chaque client, j'adapte mon style à votre
+                  univers : identités de marque, affiches, supports digitaux et bien plus encore.
+                </p>
+
+                <div className="grid grid-cols-3 gap-6 pt-6">
+                  {[
+                    { n: "3+", l: "Ans d'exp." },
+                    { n: "50+", l: "Projets" },
+                    { n: "100%", l: "Satisfaction" },
+                  ].map((s) => (
+                    <div key={s.l}>
+                      <div className="font-display font-extrabold text-3xl sm:text-4xl text-grad-fs leading-none">
+                        {s.n}
+                      </div>
+                      <div className="mt-2 text-xs text-white/60 font-medium">{s.l}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="py-28 px-6 bg-[var(--noir)]">
+      <section id="services" className="py-28 px-6 bg-[var(--noir-2)]">
         <div className="max-w-6xl mx-auto">
           <Reveal>
-            <p className="text-[10px] tracking-[0.4em] uppercase text-[var(--or)] font-medium mb-4">
-              Ce que je fais
-            </p>
-            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl">
-              Mes <span className="text-grad-or italic">services.</span>
+            <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-center text-[clamp(2.4rem,6vw,5rem)]">
+              <span className="text-white">Mes </span>
+              <span className="text-grad-fs">services.</span>
             </h2>
-            <div className="w-14 h-0.5 bg-[var(--or)] my-6" />
+            <p className="mt-6 text-center text-white/60 max-w-xl mx-auto text-base">
+              Des solutions créatives complètes pour donner vie à votre vision.
+            </p>
           </Reveal>
 
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--or)]/10">
+          <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {services.map((s, i) => (
-              <Reveal key={s.name} delay={i * 80}>
-                <div className="group bg-[var(--noir-2)] hover:bg-[var(--noir-3)] p-10 h-full transition-all duration-500 relative overflow-hidden">
-                  <div className="absolute bottom-0 left-0 h-0.5 w-0 group-hover:w-full bg-[var(--or)] transition-all duration-500" />
-                  <s.icon
-                    size={32}
-                    className="text-[var(--or)] mb-6 group-hover:scale-110 transition-transform"
-                    strokeWidth={1.5}
-                  />
-                  <h3 className="font-display font-bold text-xl mb-3 text-[var(--blanc)]">
-                    {s.name}
-                  </h3>
-                  <p className="text-[13.5px] text-[var(--gris)] leading-relaxed">{s.desc}</p>
+              <Reveal key={s.name} delay={i * 70}>
+                <div className="group relative bg-[var(--noir-3)] hover:bg-[oklch(0.22_0.015_260)] p-8 rounded-2xl border border-white/5 hover:border-white/15 h-full transition-all duration-300">
+                  <div className="w-12 h-12 rounded-xl bg-grad-fs grid place-items-center mb-6 group-hover:scale-110 transition-transform">
+                    <s.icon size={22} className="text-white" strokeWidth={2.2} />
+                  </div>
+                  <h3 className="font-display font-bold text-xl mb-3 text-white">{s.name}</h3>
+                  <p className="text-[14px] text-white/65 leading-relaxed">{s.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -408,39 +283,33 @@ function Index() {
       </section>
 
       {/* PORTFOLIO */}
-      <section id="portfolio" className="py-28 px-6 bg-[var(--noir-2)]">
+      <section id="portfolio" className="py-28 px-6 bg-[var(--noir)]">
         <div className="max-w-7xl mx-auto">
           <Reveal>
-            <p className="text-[10px] tracking-[0.4em] uppercase text-[var(--or)] font-medium mb-4">
-              Mes réalisations
-            </p>
-            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl">
-              <span className="text-grad-or italic">Portfolio.</span>
+            <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-center text-[clamp(2.4rem,6vw,5rem)]">
+              <span className="text-white">Mes </span>
+              <span className="text-grad-fs">réalisations.</span>
             </h2>
-            <div className="w-14 h-0.5 bg-[var(--or)] my-6" />
-            <p className="text-[var(--gris)] max-w-xl text-[15px] leading-relaxed">
-              Une sélection de créations récentes — affiches, identités visuelles et
-              communications événementielles. Cliquez sur une image pour la voir en grand.
+            <p className="mt-6 text-center text-white/60 max-w-xl mx-auto text-base">
+              Une sélection de créations récentes. Cliquez sur une image pour la voir en grand.
             </p>
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
             {portfolioImages.map((src, i) => (
               <Reveal key={src} delay={(i % 8) * 50}>
                 <button
                   onClick={() => setLightbox(i)}
-                  className="group block w-full aspect-[3/4] bg-[var(--noir)] border border-white/5 hover:border-[var(--or)]/50 overflow-hidden relative transition-all"
+                  className="group block w-full aspect-[3/4] bg-[var(--noir-2)] rounded-xl border border-white/5 hover:border-white/20 overflow-hidden relative transition-all"
                 >
                   <img
                     src={src}
                     alt={`Réalisation ${i + 1}`}
                     loading="lazy"
-                    className="w-full h-full object-contain p-2 group-hover:scale-[1.03] transition-transform duration-700"
+                    className="w-full h-full object-contain p-2 group-hover:scale-[1.04] transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--noir)]/95 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                    <span className="text-[10px] tracking-[0.3em] uppercase text-[var(--or)] font-semibold">
-                      Voir →
-                    </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--noir)] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                    <span className="text-xs font-bold text-white">Voir le projet →</span>
                   </div>
                 </button>
               </Reveal>
@@ -450,47 +319,65 @@ function Index() {
       </section>
 
       {/* TARIFS */}
-      <section id="tarifs" className="py-28 px-6 bg-[var(--noir)]">
+      <section id="tarifs" className="py-28 px-6 bg-[var(--noir-2)]">
         <div className="max-w-6xl mx-auto">
           <Reveal>
-            <p className="text-[10px] tracking-[0.4em] uppercase text-[var(--or)] font-medium mb-4">
-              Investissement
-            </p>
-            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl">
-              <span className="text-grad-or italic">Tarifs.</span>
+            <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-center text-[clamp(2.4rem,6vw,5rem)]">
+              <span className="text-white">Mes </span>
+              <span className="text-grad-fs">tarifs.</span>
             </h2>
-            <div className="w-14 h-0.5 bg-[var(--or)] my-6" />
+            <p className="mt-6 text-center text-white/60 max-w-xl mx-auto text-base">
+              Des formules adaptées à chaque besoin et chaque budget.
+            </p>
           </Reveal>
 
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {tarifs.map((t, i) => (
-              <Reveal key={t.name} delay={i * 80}>
+              <Reveal key={t.name} delay={i * 70}>
                 <div
-                  className={`relative h-full p-8 transition-all duration-500 ${
+                  className={`relative h-full p-8 rounded-2xl transition-all duration-300 ${
                     t.featured
-                      ? "bg-gradient-to-b from-[var(--or)]/15 to-[var(--noir-3)] border border-[var(--or)]"
-                      : "bg-[var(--noir-3)] border border-white/5 hover:border-[var(--or)]/40"
+                      ? "bg-grad-fs text-[var(--noir)]"
+                      : "bg-[var(--noir-3)] border border-white/5 hover:border-white/15"
                   }`}
                 >
                   {t.featured && (
-                    <div className="absolute -top-3 left-6 bg-[var(--or)] text-[var(--noir)] text-[9px] tracking-[0.25em] uppercase font-bold px-3 py-1">
+                    <div className="absolute -top-3 right-6 bg-white text-[var(--noir)] text-[10px] tracking-wider uppercase font-extrabold px-3 py-1 rounded-full">
                       Populaire
                     </div>
                   )}
-                  <div className="text-[10px] tracking-[0.3em] uppercase text-[var(--or)] mb-3 font-medium">
+                  <div
+                    className={`text-[10px] tracking-[0.25em] uppercase mb-3 font-bold ${
+                      t.featured ? "text-[var(--noir)]/70" : "text-white/50"
+                    }`}
+                  >
                     {t.serv}
                   </div>
-                  <h3 className="font-display font-bold text-xl text-[var(--blanc)]">{t.name}</h3>
-                  <p className="text-[13px] text-[var(--or)] border-b border-[var(--or)]/20 pb-4 mt-4 mb-4">
+                  <h3
+                    className={`font-display font-extrabold text-2xl ${
+                      t.featured ? "text-[var(--noir)]" : "text-white"
+                    }`}
+                  >
+                    {t.name}
+                  </h3>
+                  <p
+                    className={`text-[13px] pb-4 mt-3 mb-4 border-b font-semibold ${
+                      t.featured
+                        ? "text-[var(--noir)]/80 border-[var(--noir)]/20"
+                        : "text-white/70 border-white/10"
+                    }`}
+                  >
                     Devis gratuit sous 24h
                   </p>
                   <ul className="space-y-2.5">
                     {t.feats.map((f) => (
                       <li
                         key={f}
-                        className="text-[13px] text-[var(--gris)] flex gap-2 leading-relaxed"
+                        className={`text-[13.5px] flex gap-2 leading-relaxed ${
+                          t.featured ? "text-[var(--noir)]/85" : "text-white/65"
+                        }`}
                       >
-                        <span className="text-[var(--or)]">—</span>
+                        <span>✓</span>
                         {f}
                       </li>
                     ))}
@@ -499,53 +386,37 @@ function Index() {
               </Reveal>
             ))}
           </div>
-
-          <Reveal delay={400}>
-            <p className="mt-8 text-[12px] text-[var(--gris)] max-w-xl leading-relaxed">
-              Les tarifs varient selon la complexité du projet. Contactez-moi pour un devis
-              personnalisé et gratuit — je vous réponds sous 24h.
-            </p>
-          </Reveal>
         </div>
       </section>
 
       {/* TÉMOIGNAGES */}
-      <section id="temoignages" className="py-28 px-6 bg-[var(--noir-2)]">
+      <section id="temoignages" className="py-28 px-6 bg-[var(--noir)]">
         <div className="max-w-6xl mx-auto">
           <Reveal>
-            <p className="text-[10px] tracking-[0.4em] uppercase text-[var(--or)] font-medium mb-4">
-              Ils me font confiance
-            </p>
-            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl">
-              <span className="text-grad-or italic">Témoignages.</span>
+            <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-center text-[clamp(2.4rem,6vw,5rem)]">
+              <span className="text-white">Ce qu'ils en </span>
+              <span className="text-grad-fs">pensent.</span>
             </h2>
-            <div className="w-14 h-0.5 bg-[var(--or)] my-6" />
           </Reveal>
 
-          <div className="mt-12 grid md:grid-cols-3 gap-5">
+          <div className="mt-16 grid md:grid-cols-3 gap-5">
             {temoignages.map((t, i) => (
               <Reveal key={t.name} delay={i * 100}>
-                <div className="relative bg-[var(--noir-3)] border border-white/5 p-8 h-full hover:border-[var(--or)]/30 transition-all">
-                  <Quote
-                    size={48}
-                    className="absolute top-4 right-5 text-[var(--or)] opacity-15"
-                    fill="currentColor"
-                  />
-                  <div className="flex gap-0.5 text-[var(--or)] mb-4">
+                <div className="relative bg-[var(--noir-2)] rounded-2xl border border-white/5 p-8 h-full hover:border-white/15 transition-all">
+                  <Quote size={42} className="absolute top-5 right-5 text-white/10" fill="currentColor" />
+                  <div className="flex gap-0.5 mb-5">
                     {Array.from({ length: 5 }).map((_, k) => (
-                      <Star key={k} size={13} fill="currentColor" />
+                      <Star key={k} size={15} className="text-[oklch(0.85_0.16_85)]" fill="currentColor" />
                     ))}
                   </div>
-                  <p className="text-[13.5px] text-[var(--gris)] italic leading-relaxed mb-6">
-                    {t.text}
-                  </p>
+                  <p className="text-[14.5px] text-white/75 leading-relaxed mb-6">{t.text}</p>
                   <div className="flex items-center gap-3 pt-4 border-t border-white/5">
-                    <div className="w-11 h-11 rounded-full bg-[var(--or)] text-[var(--noir)] grid place-items-center font-bold text-sm">
+                    <div className="w-11 h-11 rounded-full bg-grad-fs text-white grid place-items-center font-extrabold text-sm">
                       {t.initials}
                     </div>
                     <div>
-                      <div className="text-[13px] text-[var(--blanc)] font-medium">{t.name}</div>
-                      <div className="text-[11px] text-[var(--gris)]">{t.role}</div>
+                      <div className="text-[14px] text-white font-bold">{t.name}</div>
+                      <div className="text-[12px] text-white/55">{t.role}</div>
                     </div>
                   </div>
                 </div>
@@ -556,40 +427,39 @@ function Index() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="py-28 px-6 bg-[var(--noir)] relative overflow-hidden">
-        <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[var(--or)]/8 blur-3xl" />
+      <section id="contact" className="py-28 px-6 bg-[var(--noir-2)] relative overflow-hidden">
         <div className="max-w-6xl mx-auto relative">
           <Reveal>
-            <p className="text-[10px] tracking-[0.4em] uppercase text-[var(--or)] font-medium mb-4">
-              Travaillons ensemble
-            </p>
-            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl">
-              Me <span className="text-grad-or italic">contacter.</span>
+            <h2 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-center text-[clamp(2.4rem,6vw,5rem)]">
+              <span className="text-white">Travaillons </span>
+              <span className="text-grad-fs">ensemble.</span>
             </h2>
-            <div className="w-14 h-0.5 bg-[var(--or)] my-6" />
+            <p className="mt-6 text-center text-white/60 max-w-xl mx-auto text-base">
+              Un projet en tête ? Parlons-en — réponse sous 24h garantie.
+            </p>
           </Reveal>
 
-          <div className="mt-12 grid lg:grid-cols-[1fr_1.2fr] gap-16">
+          <div className="mt-16 grid lg:grid-cols-[1fr_1.2fr] gap-10">
             <Reveal>
-              <div className="space-y-1">
+              <div className="space-y-3">
                 {[
                   { icon: Phone, label: "Téléphone / WhatsApp", val: "+226 07 08 89 79" },
                   { icon: Mail, label: "Email", val: "gdkentreprise@gmail.com" },
                   { icon: MapPin, label: "Localisation", val: "Ouagadougou, Burkina Faso" },
-                  { icon: Clock, label: "Disponibilité", val: "Lun – Sam · 8h00 à 20h00" },
+                  { icon: Clock, label: "Disponibilité", val: "Lun – Sam · 8h – 20h" },
                 ].map((c) => (
                   <div
                     key={c.label}
-                    className="flex items-start gap-5 py-5 border-b border-white/5"
+                    className="flex items-center gap-4 p-4 bg-[var(--noir-3)] rounded-xl border border-white/5"
                   >
-                    <div className="w-11 h-11 border border-[var(--or)]/40 grid place-items-center text-[var(--or)] flex-shrink-0">
-                      <c.icon size={16} />
+                    <div className="w-11 h-11 rounded-xl bg-grad-fs grid place-items-center text-white flex-shrink-0">
+                      <c.icon size={18} />
                     </div>
                     <div>
-                      <div className="text-[10px] tracking-[0.25em] uppercase text-[var(--or)] mb-1 font-medium">
+                      <div className="text-[11px] tracking-wider uppercase text-white/55 font-semibold mb-0.5">
                         {c.label}
                       </div>
-                      <div className="text-[14px] text-[var(--blanc)]">{c.val}</div>
+                      <div className="text-[15px] text-white font-medium">{c.val}</div>
                     </div>
                   </div>
                 ))}
@@ -597,9 +467,9 @@ function Index() {
                   href="https://wa.me/22607088979"
                   target="_blank"
                   rel="noopener"
-                  className="mt-8 inline-flex items-center gap-3 bg-[var(--or)] hover:bg-[var(--or-2)] text-[var(--noir)] px-7 py-4 text-[11px] tracking-[0.3em] uppercase font-bold shadow-or transition-all"
+                  className="mt-3 inline-flex items-center justify-center gap-3 w-full bg-grad-fs text-white px-7 py-4 rounded-xl text-base font-bold transition-transform hover:scale-[1.02]"
                 >
-                  <MessageCircle size={15} /> Écrire sur WhatsApp
+                  <MessageCircle size={18} /> Écrire sur WhatsApp
                 </a>
               </div>
             </Reveal>
@@ -612,25 +482,20 @@ function Index() {
                   const msg = `Bonjour GDK PROD,%0A%0ANom: ${fd.get("name")}%0AContact: ${fd.get("contact")}%0AService: ${fd.get("service")}%0A%0AMessage: ${fd.get("message")}`;
                   window.open(`https://wa.me/22607088979?text=${msg}`, "_blank");
                 }}
-                className="space-y-4 bg-[var(--noir-2)] border border-white/5 p-8"
+                className="space-y-4 bg-[var(--noir-3)] border border-white/5 p-8 rounded-2xl"
               >
                 <div className="grid sm:grid-cols-2 gap-4">
                   <Field name="name" label="Nom complet" placeholder="Votre nom" required />
-                  <Field
-                    name="contact"
-                    label="Téléphone / Email"
-                    placeholder="+226 ou email"
-                    required
-                  />
+                  <Field name="contact" label="Téléphone / Email" placeholder="+226 ou email" required />
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.25em] uppercase text-[var(--gris)] mb-2 font-medium">
+                  <label className="block text-[11px] tracking-wider uppercase text-white/55 mb-2 font-semibold">
                     Service souhaité
                   </label>
                   <select
                     name="service"
                     required
-                    className="w-full bg-[var(--noir-3)] border border-white/10 focus:border-[var(--or)] outline-none text-[var(--blanc)] px-4 py-3.5 text-[14px] transition-colors"
+                    className="w-full bg-[var(--noir)] border border-white/10 focus:border-[var(--cyan)] outline-none text-white px-4 py-3.5 rounded-lg text-[14px] transition-colors"
                   >
                     <option value="">— Choisir un service —</option>
                     <option>Création de logo</option>
@@ -644,7 +509,7 @@ function Index() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[10px] tracking-[0.25em] uppercase text-[var(--gris)] mb-2 font-medium">
+                  <label className="block text-[11px] tracking-wider uppercase text-white/55 mb-2 font-semibold">
                     Message
                   </label>
                   <textarea
@@ -652,14 +517,14 @@ function Index() {
                     rows={5}
                     required
                     placeholder="Décrivez votre projet…"
-                    className="w-full bg-[var(--noir-3)] border border-white/10 focus:border-[var(--or)] outline-none text-[var(--blanc)] px-4 py-3.5 text-[14px] transition-colors resize-none"
+                    className="w-full bg-[var(--noir)] border border-white/10 focus:border-[var(--cyan)] outline-none text-white px-4 py-3.5 rounded-lg text-[14px] transition-colors resize-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-[var(--or)] hover:bg-[var(--or-2)] text-[var(--noir)] py-4 text-[11px] tracking-[0.3em] uppercase font-bold transition-all flex items-center justify-center gap-3"
+                  className="w-full bg-grad-fs text-white py-4 rounded-lg text-base font-bold transition-transform hover:scale-[1.01] flex items-center justify-center gap-3"
                 >
-                  Envoyer le message <ArrowRight size={14} />
+                  Envoyer le message <ArrowRight size={16} />
                 </button>
               </form>
             </Reveal>
@@ -668,13 +533,13 @@ function Index() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[var(--noir-2)] border-t border-[var(--or)]/15 py-12 text-center px-6">
-        <div className="font-display font-black text-2xl tracking-tight">
-          GDK<span className="text-[var(--or)]">.PROD</span>
+      <footer className="bg-[var(--noir)] border-t border-white/5 py-12 text-center px-6">
+        <div className="font-display font-extrabold text-2xl tracking-tight">
+          <span className="text-grad-fs">GDK PROD</span>
         </div>
-        <p className="mt-4 text-[12px] text-[var(--gris)]">
+        <p className="mt-4 text-[13px] text-white/55">
           © {new Date().getFullYear()} GDK PROD · Tous droits réservés ·{" "}
-          <span className="text-[var(--or)]">Ouagadougou, Burkina Faso</span>
+          <span className="text-white/85">Ouagadougou, Burkina Faso</span>
         </p>
       </footer>
 
@@ -684,7 +549,7 @@ function Index() {
         target="_blank"
         rel="noopener"
         aria-label="WhatsApp"
-        className="fixed bottom-6 right-6 z-[150] w-14 h-14 rounded-full bg-[#25D366] grid place-items-center text-white animate-pulse-or hover:scale-110 transition-transform"
+        className="fixed bottom-6 right-6 z-[150] w-14 h-14 rounded-full bg-[#25D366] grid place-items-center text-white animate-pulse-wa hover:scale-110 transition-transform"
       >
         <MessageCircle size={26} fill="currentColor" />
       </a>
@@ -715,7 +580,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-[10px] tracking-[0.25em] uppercase text-[var(--gris)] mb-2 font-medium">
+      <label className="block text-[11px] tracking-wider uppercase text-white/55 mb-2 font-semibold">
         {label}
       </label>
       <input
@@ -723,7 +588,7 @@ function Field({
         name={name}
         placeholder={placeholder}
         required={required}
-        className="w-full bg-[var(--noir-3)] border border-white/10 focus:border-[var(--or)] outline-none text-[var(--blanc)] px-4 py-3.5 text-[14px] transition-colors"
+        className="w-full bg-[var(--noir)] border border-white/10 focus:border-[var(--cyan)] outline-none text-white px-4 py-3.5 rounded-lg text-[14px] transition-colors"
       />
     </div>
   );
