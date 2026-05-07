@@ -580,13 +580,13 @@ function Index() {
 
       {/* WhatsApp float */}
       <a
-        href="https://wa.me/22607088979"
+        href={WA_LINK}
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         aria-label="WhatsApp"
         className="fixed bottom-6 right-6 z-[150] w-14 h-14 rounded-full bg-[#25D366] grid place-items-center text-white animate-pulse-wa hover:scale-110 transition-transform"
       >
-        <MessageCircle size={26} fill="currentColor" />
+        <WhatsAppIcon size={28} className="text-white" />
       </a>
 
       <Lightbox
