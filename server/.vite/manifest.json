@@ -1,0 +1,78 @@
+{
+  "%23tanstack-start-plugin-adapters": {
+    "file": "assets/__23tanstack-start-plugin-adapters-Cwee5PKy.js",
+    "name": "__23tanstack-start-plugin-adapters",
+    "src": "%23tanstack-start-plugin-adapters",
+    "isDynamicEntry": true
+  },
+  "/home/runner/work/portofoliogdkprod/portofoliogdkprod/src/styles.css": {
+    "file": "assets/styles-B71CvGih.css",
+    "src": "/home/runner/work/portofoliogdkprod/portofoliogdkprod/src/styles.css"
+  },
+  "_server-bCrGwg0o.js": {
+    "file": "assets/server-bCrGwg0o.js",
+    "name": "server",
+    "isDynamicEntry": true,
+    "dynamicImports": [
+      "tanstack-start-manifest:v",
+      "src/router.tsx",
+      "src/start.ts",
+      "%23tanstack-start-plugin-adapters"
+    ]
+  },
+  "_worker-entry-DVwi7CK-.js": {
+    "file": "assets/worker-entry-DVwi7CK-.js",
+    "name": "worker-entry",
+    "dynamicImports": [
+      "_server-bCrGwg0o.js"
+    ]
+  },
+  "src/router.tsx": {
+    "file": "assets/router-BZAsCgwc.js",
+    "name": "router",
+    "src": "src/router.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_server-bCrGwg0o.js"
+    ],
+    "dynamicImports": [
+      "src/routes/index.tsx?tsr-split=component"
+    ],
+    "assets": [
+      "assets/styles-B71CvGih.css"
+    ]
+  },
+  "src/routes/index.tsx?tsr-split=component": {
+    "file": "assets/index-Dk7OUFh3.js",
+    "name": "index",
+    "src": "src/routes/index.tsx?tsr-split=component",
+    "isDynamicEntry": true,
+    "imports": [
+      "_server-bCrGwg0o.js"
+    ]
+  },
+  "src/start.ts": {
+    "file": "assets/start-Xe6iV6Ba.js",
+    "name": "start",
+    "src": "src/start.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_worker-entry-DVwi7CK-.js"
+    ]
+  },
+  "tanstack-start-manifest:v": {
+    "file": "assets/_tanstack-start-manifest_v-C7A04P8c.js",
+    "name": "_tanstack-start-manifest_v",
+    "src": "tanstack-start-manifest:v",
+    "isDynamicEntry": true
+  },
+  "virtual:cloudflare/worker-entry": {
+    "file": "index.js",
+    "name": "index",
+    "src": "virtual:cloudflare/worker-entry",
+    "isEntry": true,
+    "imports": [
+      "_worker-entry-DVwi7CK-.js"
+    ]
+  }
+}
