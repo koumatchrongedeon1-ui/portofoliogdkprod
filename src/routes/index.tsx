@@ -21,7 +21,12 @@ import { Lightbox } from "@/components/portfolio/Lightbox";
 export const Route = createFileRoute("/")({ component: Index });
 
 const WA_NUMBER = "22607088979";
-const WA_LINK = `https://wa.me/${WA_NUMBER}`;
+const WA_BASE = `https://wa.me/${WA_NUMBER}`;
+const WA_LINK = `${WA_BASE}?text=Bonjour%20je%20viens%20depuis%20votre%20portfolio`;
+
+function buildWhatsAppLink(message: string) {
+  return `${WA_BASE}?text=${encodeURIComponent(message)}`;
+}
 
 function WhatsAppIcon({ size = 22, className = "" }: { size?: number; className?: string }) {
   return (
@@ -104,12 +109,12 @@ function Index() {
             </span>
           </button>
 
-          <ul className="hidden lg:flex items-center gap-8 mx-auto">
+          <ul className="flex items-center gap-1 sm:gap-2 md:gap-3 lg:gap-5 xl:gap-8 mx-auto overflow-x-auto whitespace-nowrap max-w-full py-1">
             {navLinks.map((l) => (
               <li key={l.id}>
                 <button
                   onClick={() => scrollTo(l.id)}
-                  className="text-[12px] tracking-[0.22em] uppercase font-bold text-white/75 hover:text-white transition-colors"
+                  className="px-2 py-2 text-[10px] sm:text-[11px] lg:text-[12px] tracking-[0.08em] sm:tracking-[0.14em] lg:tracking-[0.22em] uppercase font-extrabold text-white/82 hover:text-[oklch(0.76_0.18_55)] transition-colors"
                 >
                   {l.label}
                 </button>
@@ -127,7 +132,7 @@ function Index() {
           </a>
 
           <button
-            className="lg:hidden text-white p-2"
+            className="hidden text-white p-2"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -164,7 +169,7 @@ function Index() {
       >
         <Reveal>
           <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.6rem,9vw,8rem)] max-w-[1400px]">
-            <span className="block text-white">Designer graphique &amp; formateur,</span>
+            <span className="block text-white">Designer graphique,</span>
             <span className="block text-grad-fs">je donne vie à vos idées.</span>
           </h1>
         </Reveal>
@@ -509,9 +514,9 @@ function Index() {
                   </div>
                 ))}
                 <a
-                  href="https://wa.me/22607088979"
+                  href={WA_LINK}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   className="mt-3 inline-flex items-center justify-center gap-3 w-full bg-grad-fs text-white px-7 py-4 rounded-xl text-base font-bold transition-transform hover:scale-[1.02]"
                 >
                   <WhatsAppIcon size={20} /> Écrire sur WhatsApp
@@ -524,8 +529,8 @@ function Index() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   const fd = new FormData(e.currentTarget);
-                  const msg = `Bonjour GDK PROD,%0A%0ANom: ${fd.get("name")}%0AContact: ${fd.get("contact")}%0AService: ${fd.get("service")}%0A%0AMessage: ${fd.get("message")}`;
-                  window.location.href = `${WA_LINK}?text=${msg}`;
+                  const msg = `Bonjour GDK PROD,\n\nNom: ${fd.get("name")}\nContact: ${fd.get("contact")}\nService: ${fd.get("service")}\n\nMessage: ${fd.get("message")}`;
+                  window.open(buildWhatsAppLink(msg), "_blank", "noopener,noreferrer");
                 }}
                 className="space-y-4 bg-[var(--noir-3)] border border-white/5 p-8 rounded-2xl"
               >
