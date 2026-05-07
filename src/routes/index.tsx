@@ -421,6 +421,16 @@ function Index() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={200}>
+            <p className="mt-14 text-center text-white/70 text-[15px] sm:text-base max-w-3xl mx-auto leading-relaxed">
+              Les tarifs varient selon la complexité du projet.{" "}
+              <span className="text-white font-semibold">
+                Contactez-moi pour un devis personnalisé et gratuit
+              </span>{" "}
+              — je vous réponds sous 24h.
+            </p>
+          </Reveal>
         </div>
       </section>
 
