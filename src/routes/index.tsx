@@ -164,15 +164,16 @@ function Index() {
       >
         <Reveal>
           <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.6rem,9vw,8rem)] max-w-[1400px]">
-            <span className="block text-white">Le design professionnel,</span>
-            <span className="block text-grad-fs">enfin maîtrisé.</span>
+            <span className="block text-white">Designer graphique &amp; formateur,</span>
+            <span className="block text-grad-fs">je donne vie à vos idées.</span>
           </h1>
         </Reveal>
 
         <Reveal delay={200}>
           <p className="mt-10 max-w-2xl text-lg sm:text-xl text-white/65 leading-relaxed font-medium">
-            <span className="text-white font-semibold">GDK PROD</span> — Studio de design graphique
-            et développement web à Ouagadougou. Logos, identités, affiches, sites web sur mesure.
+            <span className="text-white font-semibold">GDK PROD</span> — Studio de design graphique,
+            développement web et formation à Ouagadougou. Logos, identités, affiches, sites web et
+            accompagnement sur mesure.
           </p>
         </Reveal>
 
@@ -201,6 +202,25 @@ function Index() {
             </button>
           </div>
         </Reveal>
+
+        {/* Marquee — défilement fluide des œuvres (style esta.bf) */}
+        <div className="mt-20 w-full marquee-mask overflow-hidden">
+          <div className="flex gap-6 animate-marquee w-max">
+            {[...portfolioImages, ...portfolioImages].map((src, i) => (
+              <div
+                key={`${src}-${i}`}
+                className="relative shrink-0 w-[200px] sm:w-[260px] h-[140px] sm:h-[180px] rounded-xl overflow-hidden border border-white/10 bg-[var(--noir-2)] group"
+              >
+                <img
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  className="w-full h-full object-cover blur-[1px] opacity-80 group-hover:blur-0 group-hover:opacity-100 transition-all duration-500"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* À PROPOS */}
