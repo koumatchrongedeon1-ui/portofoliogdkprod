@@ -86,25 +86,30 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-[var(--noir)] text-[var(--blanc)] overflow-x-hidden">
-      {/* NAV */}
+      {/* NAV — barre haute pro inspirée du modèle Flyer Studio */}
       <nav
-        className={`fixed top-0 inset-x-0 z-[200] transition-all duration-300 ${
-          scrolled ? "bg-[var(--noir)]/85 backdrop-blur-xl py-3" : "bg-transparent py-5"
+        className={`fixed top-0 inset-x-0 z-[200] transition-all duration-300 border-b ${
+          scrolled
+            ? "bg-[var(--noir)]/95 backdrop-blur-xl border-white/10 py-3"
+            : "bg-[var(--noir)]/70 backdrop-blur-md border-white/5 py-4"
         }`}
       >
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 flex items-center justify-between">
-          <button onClick={() => scrollTo("accueil")} className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full grid place-items-center font-display font-extrabold text-white text-sm tracking-tight bg-grad-fs">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10 flex items-center justify-between gap-6">
+          <button onClick={() => scrollTo("accueil")} className="flex items-center gap-3 shrink-0">
+            <div className="w-10 h-10 rounded-full grid place-items-center font-display font-extrabold text-white text-[12px] tracking-tight bg-grad-fs">
               GDK
             </div>
+            <span className="hidden sm:block font-display font-extrabold text-white text-[15px] tracking-tight">
+              GDK <span className="text-grad-fs">PROD</span>
+            </span>
           </button>
 
-          <ul className="hidden lg:flex items-center gap-9">
+          <ul className="hidden lg:flex items-center gap-8 mx-auto">
             {navLinks.map((l) => (
               <li key={l.id}>
                 <button
                   onClick={() => scrollTo(l.id)}
-                  className="text-[15px] font-semibold text-white/85 hover:text-white transition-colors"
+                  className="text-[12px] tracking-[0.22em] uppercase font-bold text-white/75 hover:text-white transition-colors"
                 >
                   {l.label}
                 </button>
@@ -113,10 +118,10 @@ function Index() {
           </ul>
 
           <a
-            href="https://wa.me/22607088979"
+            href={WA_LINK}
             target="_blank"
-            rel="noopener"
-            className="hidden sm:inline-flex items-center gap-2 bg-white text-[var(--noir)] hover:bg-white/90 px-5 py-2.5 rounded-md text-sm font-bold transition-all"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 border-2 border-[oklch(0.85_0.16_85)] text-[oklch(0.85_0.16_85)] hover:bg-[oklch(0.85_0.16_85)] hover:text-[var(--noir)] px-5 py-2.5 rounded-sm text-[11px] tracking-[0.22em] uppercase font-extrabold transition-all"
           >
             Me contacter
           </a>
@@ -141,7 +146,7 @@ function Index() {
                 <li key={l.id}>
                   <button
                     onClick={() => { setMenuOpen(false); scrollTo(l.id); }}
-                    className="w-full text-left py-3 text-base font-semibold text-white/85"
+                    className="w-full text-left py-3 text-[12px] tracking-[0.22em] uppercase font-bold text-white/85"
                   >
                     {l.label}
                   </button>
