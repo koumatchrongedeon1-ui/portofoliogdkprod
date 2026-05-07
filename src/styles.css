@@ -132,13 +132,80 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+/* GDK PROD — brand tokens */
+:root {
+  --noir: oklch(0.13 0 0);
+  --noir-2: oklch(0.17 0 0);
+  --noir-3: oklch(0.22 0 0);
+  --or: oklch(0.78 0.13 85);
+  --or-2: oklch(0.86 0.15 88);
+  --blanc: oklch(0.97 0.01 80);
+  --gris: oklch(0.62 0.01 80);
+  --grad-or: linear-gradient(135deg, oklch(0.78 0.13 85), oklch(0.92 0.16 95), oklch(0.72 0.18 60));
+  --grad-cyan: linear-gradient(135deg, oklch(0.78 0.18 220), oklch(0.72 0.2 280), oklch(0.78 0.13 85));
+  --shadow-or: 0 20px 60px -20px oklch(0.78 0.13 85 / 0.4);
+}
+
+@theme inline {
+  --color-noir: var(--noir);
+  --color-noir-2: var(--noir-2);
+  --color-noir-3: var(--noir-3);
+  --color-or: var(--or);
+  --color-or-2: var(--or-2);
+  --color-blanc: var(--blanc);
+  --color-gris: var(--gris);
+  --font-display: "Playfair Display", "Cormorant Garamond", serif;
+  --font-sans: "Jost", "Inter", system-ui, sans-serif;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--noir);
+    color: var(--blanc);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--or);
+    color: var(--noir);
   }
 }
+
+@layer utilities {
+  .text-grad-or {
+    background: var(--grad-or);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-grad-cyan {
+    background: var(--grad-cyan);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .font-display { font-family: var(--font-display); }
+  .shadow-or { box-shadow: var(--shadow-or); }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+@keyframes pulse-or {
+  0% { box-shadow: 0 0 0 0 oklch(0.78 0.13 85 / 0.55); }
+  70% { box-shadow: 0 0 0 22px oklch(0.78 0.13 85 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.78 0.13 85 / 0); }
+}
+.animate-pulse-or { animation: pulse-or 2s infinite; }
+
