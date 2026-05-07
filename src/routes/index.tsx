@@ -21,7 +21,12 @@ import { Lightbox } from "@/components/portfolio/Lightbox";
 export const Route = createFileRoute("/")({ component: Index });
 
 const WA_NUMBER = "22607088979";
-const WA_LINK = `https://wa.me/${WA_NUMBER}`;
+const WA_BASE = `https://wa.me/${WA_NUMBER}`;
+const WA_LINK = `${WA_BASE}?text=Bonjour%20je%20viens%20depuis%20votre%20portfolio`;
+
+function buildWhatsAppLink(message: string) {
+  return `${WA_BASE}?text=${encodeURIComponent(message)}`;
+}
 
 function WhatsAppIcon({ size = 22, className = "" }: { size?: number; className?: string }) {
   return (
@@ -104,12 +109,12 @@ function Index() {
             </span>
           </button>
 
-          <ul className="hidden lg:flex items-center gap-8 mx-auto">
+          <ul className="flex items-center gap-1 sm:gap-2 md:gap-3 lg:gap-5 xl:gap-8 mx-auto overflow-x-auto whitespace-nowrap max-w-full py-1">
             {navLinks.map((l) => (
               <li key={l.id}>
                 <button
                   onClick={() => scrollTo(l.id)}
-                  className="text-[12px] tracking-[0.22em] uppercase font-bold text-white/75 hover:text-white transition-colors"
+                  className="px-2 py-2 text-[10px] sm:text-[11px] lg:text-[12px] tracking-[0.08em] sm:tracking-[0.14em] lg:tracking-[0.22em] uppercase font-extrabold text-white/82 hover:text-[oklch(0.76_0.18_55)] transition-colors"
                 >
                   {l.label}
                 </button>
@@ -127,7 +132,7 @@ function Index() {
           </a>
 
           <button
-            className="lg:hidden text-white p-2"
+            className="hidden text-white p-2"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Menu"
           >
@@ -164,7 +169,7 @@ function Index() {
       >
         <Reveal>
           <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.6rem,9vw,8rem)] max-w-[1400px]">
-            <span className="block text-white">Designer graphique &amp; formateur,</span>
+            <span className="block text-white">Designer graphique,</span>
             <span className="block text-grad-fs">je donne vie à vos idées.</span>
           </h1>
         </Reveal>
