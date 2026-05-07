@@ -515,7 +515,7 @@ function Index() {
                   e.preventDefault();
                   const fd = new FormData(e.currentTarget);
                   const msg = `Bonjour GDK PROD,%0A%0ANom: ${fd.get("name")}%0AContact: ${fd.get("contact")}%0AService: ${fd.get("service")}%0A%0AMessage: ${fd.get("message")}`;
-                  window.open(`https://wa.me/22607088979?text=${msg}`, "_blank");
+                  window.location.href = `${WA_LINK}?text=${msg}`;
                 }}
                 className="space-y-4 bg-[var(--noir-3)] border border-white/5 p-8 rounded-2xl"
               >
