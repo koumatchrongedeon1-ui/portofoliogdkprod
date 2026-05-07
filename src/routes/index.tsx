@@ -14,12 +14,22 @@ import {
   Star,
   ArrowRight,
   Quote,
-  MessageCircle,
 } from "lucide-react";
 import { Reveal } from "@/components/portfolio/Reveal";
 import { Lightbox } from "@/components/portfolio/Lightbox";
 
 export const Route = createFileRoute("/")({ component: Index });
+
+const WA_NUMBER = "22607088979";
+const WA_LINK = `https://wa.me/${WA_NUMBER}`;
+
+function WhatsAppIcon({ size = 22, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M19.11 17.46c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.59-1.5-1.86-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47l-.52-.01a1 1 0 0 0-.73.34c-.25.27-.95.93-.95 2.27 0 1.34.97 2.63 1.11 2.81.14.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.55.58.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.29.23-.64.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32zM16.04 5.33c-5.9 0-10.71 4.81-10.71 10.71 0 1.89.49 3.74 1.43 5.36L5.33 26.67l5.42-1.42a10.7 10.7 0 0 0 5.29 1.36h.01c5.9 0 10.71-4.81 10.71-10.71 0-2.86-1.11-5.55-3.13-7.57a10.62 10.62 0 0 0-7.59-3.14zm0 19.61h-.01a8.9 8.9 0 0 1-4.53-1.24l-.32-.19-3.21.84.86-3.13-.21-.33a8.86 8.86 0 0 1-1.36-4.74c0-4.91 4-8.91 8.92-8.91 2.38 0 4.62.93 6.3 2.61 1.68 1.69 2.61 3.92 2.61 6.3 0 4.91-4 8.91-8.91 8.91z" />
+    </svg>
+  );
+}
 
 const portfolioImages = Array.from({ length: 17 }, (_, i) => {
   const n = String(i + 2).padStart(2, "0");
@@ -43,8 +53,8 @@ const tarifs = [
 ];
 
 const temoignages = [
-  { initials: "AK", name: "A. Kaboré", role: "Entrepreneur, Ouagadougou", text: "GDK PROD a réalisé notre logo en un temps record. Résultat professionnel, moderne et parfaitement adapté à notre image de marque. Je recommande vivement !" },
-  { initials: "MB", name: "M. Bambara", role: "Organisateur d'événements", text: "Nos affiches ont eu un grand impact lors de l'événement. Gédéon sait capter l'essence d'un projet et le traduire en visuel percutant. Travail très soigné !" },
+  { initials: "JT", name: "Jean Tougman", role: "Responsable de la Chorale Anglaise du TE", text: "GDK PROD a réalisé notre identité visuelle en un temps record. Résultat professionnel, moderne et parfaitement adapté à notre image. Je recommande vivement !" },
+  { initials: "NE", name: "Mme. NEBOUA Edvige", role: "Chef d'entreprise — FENGIE HOUSE", text: "Nos affiches ont eu un grand impact lors de nos événements. Gédéon sait capter l'essence d'un projet et le traduire en visuel percutant. Travail très soigné !" },
   { initials: "SK", name: "S. Konaté", role: "Gérant de startup, BF", text: "Notre site web est exactement ce que nous voulions : élégant, rapide et fonctionnel. GDK PROD maîtrise autant le design que le code. Très satisfait !" },
 ];
 
@@ -76,25 +86,30 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-[var(--noir)] text-[var(--blanc)] overflow-x-hidden">
-      {/* NAV */}
+      {/* NAV — barre haute pro inspirée du modèle Flyer Studio */}
       <nav
-        className={`fixed top-0 inset-x-0 z-[200] transition-all duration-300 ${
-          scrolled ? "bg-[var(--noir)]/85 backdrop-blur-xl py-3" : "bg-transparent py-5"
+        className={`fixed top-0 inset-x-0 z-[200] transition-all duration-300 border-b ${
+          scrolled
+            ? "bg-[var(--noir)]/95 backdrop-blur-xl border-white/10 py-3"
+            : "bg-[var(--noir)]/70 backdrop-blur-md border-white/5 py-4"
         }`}
       >
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 flex items-center justify-between">
-          <button onClick={() => scrollTo("accueil")} className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full grid place-items-center font-display font-extrabold text-white text-sm tracking-tight bg-grad-fs">
+        <div className="max-w-[1400px] mx-auto px-5 lg:px-10 flex items-center justify-between gap-6">
+          <button onClick={() => scrollTo("accueil")} className="flex items-center gap-3 shrink-0">
+            <div className="w-10 h-10 rounded-full grid place-items-center font-display font-extrabold text-white text-[12px] tracking-tight bg-grad-fs">
               GDK
             </div>
+            <span className="hidden sm:block font-display font-extrabold text-white text-[15px] tracking-tight">
+              GDK <span className="text-grad-fs">PROD</span>
+            </span>
           </button>
 
-          <ul className="hidden lg:flex items-center gap-9">
+          <ul className="hidden lg:flex items-center gap-8 mx-auto">
             {navLinks.map((l) => (
               <li key={l.id}>
                 <button
                   onClick={() => scrollTo(l.id)}
-                  className="text-[15px] font-semibold text-white/85 hover:text-white transition-colors"
+                  className="text-[12px] tracking-[0.22em] uppercase font-bold text-white/75 hover:text-white transition-colors"
                 >
                   {l.label}
                 </button>
@@ -103,10 +118,10 @@ function Index() {
           </ul>
 
           <a
-            href="https://wa.me/22607088979"
+            href={WA_LINK}
             target="_blank"
-            rel="noopener"
-            className="hidden sm:inline-flex items-center gap-2 bg-white text-[var(--noir)] hover:bg-white/90 px-5 py-2.5 rounded-md text-sm font-bold transition-all"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 border-2 border-[oklch(0.85_0.16_85)] text-[oklch(0.85_0.16_85)] hover:bg-[oklch(0.85_0.16_85)] hover:text-[var(--noir)] px-5 py-2.5 rounded-sm text-[11px] tracking-[0.22em] uppercase font-extrabold transition-all"
           >
             Me contacter
           </a>
@@ -131,7 +146,7 @@ function Index() {
                 <li key={l.id}>
                   <button
                     onClick={() => { setMenuOpen(false); scrollTo(l.id); }}
-                    className="w-full text-left py-3 text-base font-semibold text-white/85"
+                    className="w-full text-left py-3 text-[12px] tracking-[0.22em] uppercase font-bold text-white/85"
                   >
                     {l.label}
                   </button>
@@ -149,15 +164,16 @@ function Index() {
       >
         <Reveal>
           <h1 className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[clamp(2.6rem,9vw,8rem)] max-w-[1400px]">
-            <span className="block text-white">Le design professionnel,</span>
-            <span className="block text-grad-fs">enfin maîtrisé.</span>
+            <span className="block text-white">Designer graphique &amp; formateur,</span>
+            <span className="block text-grad-fs">je donne vie à vos idées.</span>
           </h1>
         </Reveal>
 
         <Reveal delay={200}>
           <p className="mt-10 max-w-2xl text-lg sm:text-xl text-white/65 leading-relaxed font-medium">
-            <span className="text-white font-semibold">GDK PROD</span> — Studio de design graphique
-            et développement web à Ouagadougou. Logos, identités, affiches, sites web sur mesure.
+            <span className="text-white font-semibold">GDK PROD</span> — Studio de design graphique,
+            développement web et formation à Ouagadougou. Logos, identités, affiches, sites web et
+            accompagnement sur mesure.
           </p>
         </Reveal>
 
@@ -186,6 +202,25 @@ function Index() {
             </button>
           </div>
         </Reveal>
+
+        {/* Marquee — défilement fluide des œuvres (style esta.bf) */}
+        <div className="mt-20 w-full marquee-mask overflow-hidden">
+          <div className="flex gap-6 animate-marquee w-max">
+            {[...portfolioImages, ...portfolioImages].map((src, i) => (
+              <div
+                key={`${src}-${i}`}
+                className="relative shrink-0 w-[200px] sm:w-[260px] h-[140px] sm:h-[180px] rounded-xl overflow-hidden border border-white/10 bg-[var(--noir-2)] group"
+              >
+                <img
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  className="w-full h-full object-cover blur-[1px] opacity-80 group-hover:blur-0 group-hover:opacity-100 transition-all duration-500"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* À PROPOS */}
@@ -386,6 +421,16 @@ function Index() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={200}>
+            <p className="mt-14 text-center text-white/70 text-[15px] sm:text-base max-w-3xl mx-auto leading-relaxed">
+              Les tarifs varient selon la complexité du projet.{" "}
+              <span className="text-white font-semibold">
+                Contactez-moi pour un devis personnalisé et gratuit
+              </span>{" "}
+              — je vous réponds sous 24h.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -469,7 +514,7 @@ function Index() {
                   rel="noopener"
                   className="mt-3 inline-flex items-center justify-center gap-3 w-full bg-grad-fs text-white px-7 py-4 rounded-xl text-base font-bold transition-transform hover:scale-[1.02]"
                 >
-                  <MessageCircle size={18} /> Écrire sur WhatsApp
+                  <WhatsAppIcon size={20} /> Écrire sur WhatsApp
                 </a>
               </div>
             </Reveal>
@@ -480,7 +525,7 @@ function Index() {
                   e.preventDefault();
                   const fd = new FormData(e.currentTarget);
                   const msg = `Bonjour GDK PROD,%0A%0ANom: ${fd.get("name")}%0AContact: ${fd.get("contact")}%0AService: ${fd.get("service")}%0A%0AMessage: ${fd.get("message")}`;
-                  window.open(`https://wa.me/22607088979?text=${msg}`, "_blank");
+                  window.location.href = `${WA_LINK}?text=${msg}`;
                 }}
                 className="space-y-4 bg-[var(--noir-3)] border border-white/5 p-8 rounded-2xl"
               >
@@ -545,13 +590,13 @@ function Index() {
 
       {/* WhatsApp float */}
       <a
-        href="https://wa.me/22607088979"
+        href={WA_LINK}
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         aria-label="WhatsApp"
         className="fixed bottom-6 right-6 z-[150] w-14 h-14 rounded-full bg-[#25D366] grid place-items-center text-white animate-pulse-wa hover:scale-110 transition-transform"
       >
-        <MessageCircle size={26} fill="currentColor" />
+        <WhatsAppIcon size={28} className="text-white" />
       </a>
 
       <Lightbox
